@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Service Catalog — Telegram Mini App</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: var(--tg-theme-bg-color, #0f172a);
+      --card: var(--tg-theme-secondary-bg-color, #1e293b);
+      --text: var(--tg-theme-text-color, #f8fafc);
+      --muted: var(--tg-theme-hint-color, #94a3b8);
+      --accent: var(--tg-theme-button-color, #38bdf8);
+    }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); padding: 16px; }
+    h1 { font-size: 1.25rem; margin: 0 0 12px; }
+    .grid { display: grid; gap: 12px; }
+    .card { background: var(--card); border-radius: 12px; padding: 14px; display: flex; justify-content: space-between; align-items: center; }
+    .meta { color: var(--muted); font-size: 0.85rem; margin-top: 4px; }
+    button { background: var(--accent); color: #0f172a; border: none; border-radius: 8px; padding: 8px 14px; font-weight: 600; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Service Catalog (Telegram Mini App)</h1>
+  <div id="catalog" class="grid">Loading...</div>
+  <script>
+    const tg = window.Telegram && window.Telegram.WebApp;
+    if (tg) { tg.ready(); tg.expand(); }
+    fetch('/api/catalog').then(r => r.json()).then(data => {
+      const root = document.getElementById('catalog');
+      root.innerHTML = data.items.map(item => `
+        <div class="card">
+          <div>
+            <strong>${item.name}</strong>
+            <div class="meta">Turnaround: ${item.days}</div>
+          </div>
+          <button onclick="order('${item.id}')">$${item.price_usd}</button>
+        </div>
+      `).join('');
+    });
+    async function order(itemId) {
+      const res = await fetch('/api/orders', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ item_id: itemId, contact: '@telegram_user', init_data: tg ? tg.initData : null })
+      });
+      const data = await res.json();
+      alert(res.ok ? `Order created: ${data.order_id}` : `Error: ${data.detail}`);
+    }
+  </script>
+</body>
+</html>
