@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Service Catalog — Telegram Mini App</title>
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <title>Local order sandbox · Mini App</title>
   <style>
     :root {
       --bg: var(--tg-theme-bg-color, #0f172a);
@@ -22,11 +21,13 @@
   </style>
 </head>
 <body>
-  <h1>Service Catalog (Telegram Mini App)</h1>
+  <h1>Mini App order sandbox</h1>
+  <p>These are test records. Amounts and delivery times are fixtures. No payment is taken.</p>
+  <p><a style="color:var(--text)" href="/support/">Open the support chat</a></p>
   <div id="catalog" class="grid">Loading...</div>
   <script>
-    const tg = window.Telegram && window.Telegram.WebApp;
-    if (tg) { tg.ready(); tg.expand(); }
+    const launch = new URLSearchParams(location.hash.slice(1));
+    const initData = launch.get("tgWebAppData");
     fetch('/api/catalog').then(r => r.json()).then(data => {
       const root = document.getElementById('catalog');
       root.innerHTML = data.items.map(item => `
@@ -43,7 +44,7 @@
       const res = await fetch('/api/orders', {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({ item_id: itemId, contact: '@telegram_user', init_data: tg ? tg.initData : null })
+        body: JSON.stringify({ item_id: itemId, init_data: initData })
       });
       const data = await res.json();
       alert(res.ok ? `Order created: ${data.order_id}` : `Error: ${data.detail}`);

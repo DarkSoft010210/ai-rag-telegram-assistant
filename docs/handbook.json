@@ -1,0 +1,387 @@
+{
+  "revision": "2026.12",
+  "min_similarity": 0.21,
+  "min_margin": 0.07,
+  "matches": {
+    "shipping": [["достав","курьер","отправлен","посыл","shipping","deliver","parcel","package","courier","ship ","reach a pickup"],["дней","срок","сколько","долго","ждать","занимает","идет","скоро","когда","быстро","when","day","long","time","soon","quick","arriv","fast"]],
+    "cost": [["достав","курьер","пвз","пункт выдач","shipping","deliver","courier","pickup","ship "],["стоим","стоит","цена","цену","тариф","бесплатн","заплат","платит","плата","fee","much","rate","charg","free","cost","pric"]],
+    "tracking": [["трек","статус","отсле","движен","tracking","track ","progress","где посыл","где моя посыл","where is my package","where is my parcel","status","где сейчас","где мой заказ","где находится"]],
+    "storage": [["хран","забра","получени","лежит","collect","hold ","pick up","storage","pickup window","pickup deadline"]],
+    "change": [["адрес","address","пвз","пункт выдачи","pickup point"],["измен","поменя","замен","друг","исправ","ошиб","смен","change","another","mistake","switch","edit","wrong","incorrect","fix"]],
+    "returns": [["вернут","возврат","подош","обратно","return","send back","product back","fit "]],
+    "refund": [["деньг","денеж","средств","зачисл","на карт","вернет оплат","refund","money back","payment refunded","денег","деньж"]],
+    "receipt": [["чек","квитанц","receipt","proof of purchase","proof of payment"]]
+  },
+  "review": {
+    "integration": [["api ", "апи ", "webhook", "вебхук", "интеграц", "developer sdk"]],
+    "cancellation": [["отмен", "отказ", "аннулир", "cancel", "refuse", "reject a parcel"]],
+    "international": [["международн", "за границ", "за рубеж", "зарубеж", "за пределы россии", "international", "overseas", "cross border", "abroad", "outside russia", "customs", "тамож"]],
+    "pickup_location": [["где ", "куда ", "where ", "адрес пункт", "местополож"], ["забра", "получить посыл", "получить товар", "получить заказ", "забир", "collect", "pick up", "pickup location"]],
+    "receipt_correction": [["чек", "квитанц", "receipt"], ["ошиб", "неверн", "неправильн", "исправ", "поменять", "wrong", "incorrect", "correct ", "mistake", "amend", "edit "]],
+    "refund_status": [["статус", "проверьте", "status", "track "], ["возврат", "деньг", "денег", "refund", "money back"]]
+  },
+  "stop": [
+    "а",
+    "бы",
+    "в",
+    "вы",
+    "где",
+    "да",
+    "для",
+    "до",
+    "его",
+    "если",
+    "еще",
+    "за",
+    "здравствуйте",
+    "и",
+    "из",
+    "или",
+    "как",
+    "ли",
+    "мне",
+    "могу",
+    "можно",
+    "мой",
+    "моя",
+    "мои",
+    "мы",
+    "на",
+    "не",
+    "но",
+    "нужно",
+    "о",
+    "об",
+    "от",
+    "по",
+    "подскажите",
+    "пожалуйста",
+    "после",
+    "при",
+    "с",
+    "у",
+    "хочу",
+    "что",
+    "это",
+    "я",
+    "a",
+    "an",
+    "and",
+    "are",
+    "at",
+    "by",
+    "can",
+    "could",
+    "do",
+    "does",
+    "for",
+    "from",
+    "hello",
+    "hi",
+    "how",
+    "i",
+    "if",
+    "in",
+    "is",
+    "it",
+    "me",
+    "my",
+    "of",
+    "on",
+    "or",
+    "please",
+    "the",
+    "to",
+    "what",
+    "where",
+    "will",
+    "with",
+    "would",
+    "you",
+    "your"
+  ],
+  "personal": [
+    "оператор",
+    "менеджер",
+    "человек",
+    "жалоб",
+    "сломан",
+    "разбит",
+    "брак",
+    "повреж",
+    "двойн",
+    "дважд",
+    "чужо",
+    "списал",
+    "пропал",
+    "потерял",
+    "смените",
+    "измените",
+    "поменяйте",
+    "operator",
+    "agent",
+    "support team",
+    "human",
+    "complaint",
+    "damag",
+    "broken",
+    "lost parcel",
+    "charged twice",
+    "change it for me",
+    "double charge",
+    "missing item"
+  ],
+  "articles": [
+    {
+      "id": "shipping",
+      "section": "01.1",
+      "ru": {
+        "title": "Сроки доставки",
+        "answer": "Курьер привезёт заказ по Москве за 1–2 рабочих дня. До пункта выдачи в другом городе посылка идёт 3–7 рабочих дней.",
+        "detail": "Считайте срок со следующего рабочего дня после передачи заказа перевозчику. Номер для отслеживания появится в письме об отправке.",
+        "examples": [
+          "Сколько идёт посылка в другой город?",
+          "Какой срок доставки?",
+          "Когда приедет курьер по Москве?",
+          "Сколько ждать отправление в регион?",
+          "Как быстро доставите заказ до пункта выдачи?",
+          "Сколько дней занимает доставка по России?",
+          "Когда доставят в Москву?",
+          "Сроки доставки в Казань"
+        ]
+      },
+      "en": {
+        "title": "Shipping times",
+        "answer": "A courier delivers within Moscow in 1–2 business days. Pickup points in other cities receive parcels in 3–7 business days.",
+        "detail": "Count from the first business day after dispatch. The dispatch email includes a tracking number.",
+        "examples": [
+          "How long does delivery take?",
+          "When will the courier arrive in Moscow?",
+          "When will my parcel arrive in another city?",
+          "Shipping time for regional orders",
+          "How many days does shipping take?",
+          "How soon will my order reach a pickup point?",
+          "When do you deliver to Moscow?"
+        ]
+      }
+    },
+    {
+      "id": "cost",
+      "section": "01.2",
+      "ru": {
+        "title": "Стоимость доставки",
+        "answer": "Курьер по Москве стоит 350 ₽, доставка в пункт выдачи — 190 ₽. От 4 000 ₽ оба варианта бесплатны.",
+        "detail": "Порог бесплатной доставки считается по сумме товаров после скидок. Стоимость самой доставки в эту сумму не входит.",
+        "examples": [
+          "Сколько стоит доставка?",
+          "От какой суммы доставка бесплатная?",
+          "Цена доставки курьером",
+          "Нужно платить за доставку до пункта выдачи?",
+          "Тариф доставки в ПВЗ",
+          "Бесплатная доставка после скидки",
+          "Сколько стоит курьер по Москве?"
+        ]
+      },
+      "en": {
+        "title": "Shipping fees",
+        "answer": "A Moscow courier costs 350 RUB. Pickup point delivery costs 190 RUB. Both are free on orders of 4,000 RUB or more.",
+        "detail": "The free shipping threshold uses the price of goods after discounts. Shipping charges do not count towards this amount.",
+        "examples": [
+          "How much is delivery?",
+          "What does shipping cost?",
+          "Free shipping threshold",
+          "Courier fee in Moscow",
+          "Do you charge for pickup?",
+          "When is delivery free?",
+          "Shipping rates after discounts"
+        ]
+      }
+    },
+    {
+      "id": "tracking",
+      "section": "01.3",
+      "ru": {
+        "title": "Отслеживание",
+        "answer": "Откройте письмо «Заказ отправлен» и нажмите «Где посылка». Первый статус перевозчика появится в течение суток.",
+        "detail": "Если через сутки после отправки статуса нет, подготовьте обращение для оператора. В демо нет доступа к реальным отправлениям.",
+        "examples": [
+          "Где взять трек-номер?",
+          "Как отследить посылку?",
+          "Проверить статус доставки",
+          "Где посмотреть движение заказа?",
+          "Трекинг не обновляется",
+          "Что делать, если трек не работает?",
+          "Ссылка на отслеживание отправления",
+          "Где моя посылка?"
+        ]
+      },
+      "en": {
+        "title": "Tracking",
+        "answer": "Open the dispatch email and select “Track parcel”. The carrier posts the first update within 24 hours.",
+        "detail": "If nothing changes after a day, ask an operator to check. This demo cannot access real shipments.",
+        "examples": [
+          "Where is my tracking number?",
+          "How can I track a parcel?",
+          "Check my order status",
+          "Tracking has not updated",
+          "Where is my package?",
+          "Where can I see delivery progress?",
+          "Tracking link not working"
+        ]
+      }
+    },
+    {
+      "id": "storage",
+      "section": "02.1",
+      "ru": {
+        "title": "Хранение в пункте выдачи",
+        "answer": "Посылка хранится в пункте выдачи 7 календарных дней. День поступления не учитывается. Продлить хранение нельзя.",
+        "detail": "Последняя дата указана в уведомлении о готовности. Невостребованная посылка вернётся на склад.",
+        "examples": [
+          "Сколько хранится заказ в пункте выдачи?",
+          "Можно продлить срок хранения?",
+          "Не успеваю забрать посылку",
+          "Сколько дней хранится в ПВЗ?",
+          "Время хранения заказа",
+          "До какого числа забрать посылку?",
+          "Сколько дней на получение?"
+        ]
+      },
+      "en": {
+        "title": "Pickup window",
+        "answer": "A pickup point holds parcels for 7 calendar days. The day the parcel arrives does not count. This shop cannot extend the window.",
+        "detail": "The pickup notice shows the final collection date. Uncollected parcels go back to the warehouse.",
+        "examples": [
+          "How long will you hold my parcel?",
+          "Can I extend the pickup window?",
+          "I cannot collect my package in time",
+          "How many days do I have to collect my order?",
+          "Parcel storage at pickup point",
+          "Last day to pick up my order"
+        ]
+      }
+    },
+    {
+      "id": "change",
+      "section": "02.2",
+      "ru": {
+        "title": "Изменение адреса",
+        "answer": "Пока заказ собирают, откройте его и выберите «Изменить адрес». После отправки адрес может проверить только оператор.",
+        "detail": "Проверьте новый адрес и цену доставки перед сохранением. Сам чат не меняет данные заказа.",
+        "examples": [
+          "Как поменять адрес доставки?",
+          "Хочу изменить пункт выдачи",
+          "Ошиблась в адресе",
+          "Доставить по другому адресу",
+          "Можно заменить ПВЗ?",
+          "Смена адреса после отправки"
+        ]
+      },
+      "en": {
+        "title": "Change of address",
+        "answer": "While your order is being packed, open it and choose “Change address”. Only an operator can check an address after dispatch.",
+        "detail": "Review the new destination and shipping fee before saving. This chat cannot change order details.",
+        "examples": [
+          "How can I change the delivery address?",
+          "Wrong address on my order",
+          "Can I switch pickup points?",
+          "Send to another address",
+          "Address change after dispatch",
+          "I made a mistake in my shipping address"
+        ]
+      }
+    },
+    {
+      "id": "returns",
+      "section": "03.1",
+      "ru": {
+        "title": "Как вернуть товар",
+        "answer": "В разделе «Мои заказы» выберите товар, нажмите «Оформить возврат» и покажите полученный код в пункте выдачи.",
+        "detail": "Сохраните квитанцию из пункта выдачи до завершения возврата. Если товар повреждён, запросите помощь оператора.",
+        "examples": [
+          "Как вернуть товар?",
+          "Как оформить возврат покупки?",
+          "Вещь не подошла",
+          "Куда отнести возврат?",
+          "Что нужно для возврата посылки?",
+          "Где получить код возврата?",
+          "Можно вернуть заказ через ПВЗ?"
+        ]
+      },
+      "en": {
+        "title": "Return an item",
+        "answer": "In “My orders”, select the item, choose “Start a return” and show the code at a pickup point.",
+        "detail": "Keep the receipt until your return is complete. If an item arrived damaged, ask an operator for help.",
+        "examples": [
+          "How do I return an item?",
+          "Where can I drop off a return?",
+          "I need a return code",
+          "The item does not fit",
+          "How to send a product back",
+          "Start a return at a pickup point"
+        ]
+      }
+    },
+    {
+      "id": "refund",
+      "section": "03.2",
+      "ru": {
+        "title": "Возврат денег",
+        "answer": "После проверки товара магазин отправит деньги обратно в течение 3 рабочих дней. Срок зачисления зависит от банка.",
+        "detail": "Проверка начинается после поступления товара на склад. Когда магазин оформит перевод, придёт письмо с подтверждением.",
+        "examples": [
+          "Когда вернутся деньги?",
+          "Как долго ждать возврат денег?",
+          "Срок возврата денежных средств",
+          "Вернули товар, когда придут деньги?",
+          "Сколько ждать зачисления на карту?",
+          "Когда магазин вернёт оплату?",
+          "Деньги за возврат не пришли"
+        ]
+      },
+      "en": {
+        "title": "Refund timing",
+        "answer": "The shop issues a refund within 3 business days of checking the item. Your bank determines when the credit appears.",
+        "detail": "Inspection starts once the warehouse receives the item. You will get a confirmation email when the shop issues the refund.",
+        "examples": [
+          "When will I get my money back?",
+          "How long does a refund take?",
+          "Refund to my bank card",
+          "Where is my refund?",
+          "Waiting for a refund after a return",
+          "How soon is the payment refunded?"
+        ]
+      }
+    },
+    {
+      "id": "receipt",
+      "section": "04.1",
+      "ru": {
+        "title": "Электронный чек",
+        "answer": "Чек приходит на почту после оплаты. Если письма нет, проверьте папку «Спам». Копию можно скачать в карточке заказа по ссылке «Электронный чек».",
+        "detail": "Вопросы об исправлении данных в чеке решает оператор.",
+        "examples": [
+          "Где найти электронный чек?",
+          "Как скачать чек об оплате?",
+          "Не пришёл чек на почту",
+          "Нужна копия чека",
+          "Пришлите кассовый чек",
+          "Получить квитанцию о покупке"
+        ]
+      },
+      "en": {
+        "title": "Email receipt",
+        "answer": "The receipt is emailed after payment. Check your spam folder if it is missing. For a copy, open the order details and select “Download receipt”.",
+        "detail": "An operator can help correct receipt details.",
+        "examples": [
+          "Where can I find my receipt?",
+          "Download a copy of my receipt",
+          "I did not get a payment receipt",
+          "Email receipt missing",
+          "Proof of purchase",
+          "Send me a receipt"
+        ]
+      }
+    }
+  ]
+}

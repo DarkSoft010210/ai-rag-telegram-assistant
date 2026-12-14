@@ -1,19 +1,24 @@
-"""FastAPI backend for AI/RAG support assistant, Telegram Mini App storefront, and payment webhooks."""
+"""Local FAQ application and separate reference endpoints for retrieval and signed events."""
 
 from __future__ import annotations
 
 import os
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
+from uuid import uuid4
 
 from fastapi import FastAPI, Header, HTTPException, Request
-from fastapi.responses import HTMLResponse
-from pydantic import BaseModel, Field
+from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, ConfigDict, Field
 
 from src.rag_engine import KnowledgeBaseRAG
 from src.security import verify_telegram_init_data, verify_webhook_signature
+from src.support import DOCS, SupportDesk
 
-app = FastAPI(title="AI RAG Assistant & Telegram Mini App API", version="1.0.0")
+app = FastAPI(title="Parcel support desk and RAG examples", version="2.0.0")
+desk = SupportDesk()
+app.mount("/support", StaticFiles(directory=DOCS, html=True), name="support")
 
 kb = KnowledgeBaseRAG()
 kb.add_document(
@@ -41,19 +46,42 @@ ORDERS: dict[str, dict[str, Any]] = {}
 
 
 class AskRequest(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
     question: str = Field(min_length=2, max_length=1000)
     top_k: int = Field(default=2, ge=1, le=5)
 
 
+class SupportRequest(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
+    question: str = Field(min_length=2, max_length=500)
+    lang: Literal["ru", "en"] = "ru"
+
+
 class OrderRequest(BaseModel):
     item_id: str
-    contact: str = Field(min_length=2, max_length=120)
+    contact: str | None = Field(default=None, min_length=2, max_length=120)
     init_data: str | None = None
+
+
+@app.get("/", include_in_schema=False)
+def home() -> RedirectResponse:
+    return RedirectResponse("/support/")
+
+
+@app.post("/api/support")
+def support(req: SupportRequest) -> dict[str, Any]:
+    return desk.resolve(req.question, req.lang)
 
 
 @app.get("/health")
 def health() -> dict[str, Any]:
-    return {"status": "ok", "indexed_chunks": kb.chunk_count, "catalog_items": len(CATALOG)}
+    return {
+        "status": "ok",
+        "indexed_chunks": kb.chunk_count,
+        "catalog_items": len(CATALOG),
+        "handbook": desk.book["revision"],
+        "topics": len(desk.articles),
+    }
 
 
 @app.get("/api/catalog")
@@ -81,13 +109,13 @@ def create_order(req: OrderRequest) -> dict[str, Any]:
 
     tg_user = None
     bot_token = os.getenv("TELEGRAM_BOT_TOKEN", "")
-    if req.init_data and bot_token:
-        parsed = verify_telegram_init_data(req.init_data, bot_token)
+    if bot_token:
+        parsed = verify_telegram_init_data(req.init_data or "", bot_token)
         if not parsed:
             raise HTTPException(status_code=401, detail="Invalid Telegram initData signature")
         tg_user = parsed.get("user")
 
-    order_id = f"ORD-{len(ORDERS) + 1001}"
+    order_id = f"ORD-{uuid4().hex}"
     ORDERS[order_id] = {
         "order_id": order_id,
         "item_id": item["id"],
@@ -105,16 +133,25 @@ async def payment_webhook(
     x_webhook_signature: str = Header(default=""),
 ) -> dict[str, Any]:
     raw_body = await request.body()
-    secret = os.getenv("PAYMENT_WEBHOOK_SECRET", "demo_secret")
+    secret = os.getenv("PAYMENT_WEBHOOK_SECRET")
+    if not secret:
+        raise HTTPException(status_code=503, detail="Demo webhook is disabled")
     if not verify_webhook_signature(raw_body, x_webhook_signature, secret):
         raise HTTPException(status_code=403, detail="Invalid webhook signature")
 
-    payload = await request.json()
+    try:
+        payload = await request.json()
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail="Expected JSON") from exc
+    if not isinstance(payload, dict) or payload.get("status") not in ("paid", "cancelled"):
+        raise HTTPException(status_code=422, detail="Expected an explicit event status")
     order_id = str(payload.get("order_id", ""))
     if order_id not in ORDERS:
         raise HTTPException(status_code=404, detail="Order not found")
 
-    ORDERS[order_id]["status"] = str(payload.get("status", "paid"))
+    if ORDERS[order_id]["status"] not in ("pending_payment", payload["status"]):
+        raise HTTPException(status_code=409, detail="Order is already closed")
+    ORDERS[order_id]["status"] = payload["status"]
     return {"ok": True, "order_id": order_id, "status": ORDERS[order_id]["status"]}
 
 

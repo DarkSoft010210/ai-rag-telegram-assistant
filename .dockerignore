@@ -1,0 +1,15 @@
+**
+!requirements.txt
+!src/
+!src/*.py
+!docs/
+!docs/fonts/
+!docs/fonts/*.ttf
+!docs/fonts/OFL.txt
+!docs/*.html
+!docs/*.json
+!docs/*.mjs
+!docs/*.css
+!docs/*.svg
+!web/
+!web/index.html

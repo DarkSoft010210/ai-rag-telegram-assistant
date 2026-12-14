@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfaf8">
+  <title>Посылка · Справочная магазина</title>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Посылка — поддержка магазина на двух языках">
+  <meta property="og:description" content="Задайте вопрос на русском или английском и откройте источник ответа. Для сложных случаев есть черновик обращения.">
+  <meta property="og:url" content="https://darksoft010210.github.io/ai-rag-telegram-assistant/">
+  <meta property="og:image" content="https://darksoft010210.github.io/ai-rag-telegram-assistant/share.jpg">
+  <meta property="og:image:alt" content="Статья об электронном чеке и ответ из справочника «Посылки»">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="description" content="Задайте вопрос о доставке или возврате и проверьте ответ по справочнику. Демонстрация на русском и английском языках.">
+  <link rel="icon" type="image/svg+xml" href="./mark.svg">
+  <link rel="preload" href="./fonts/GolosText.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="page bar">
+      <div class="brand"><img width="35" height="39" src="./mark.svg" alt=""><span data-copy="brand">Посылка</span></div>
+      <span class="tag" data-copy="demo">Демо поддержки магазина</span>
+      <div id="languages" role="group" aria-label="Язык / Language">
+        <button type="button" lang="ru" data-lang="ru" aria-pressed="true">RU</button>
+        <button type="button" lang="en" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="code" href="https://github.com/DarkSoft010210/ai-rag-telegram-assistant">
+        GitHub <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
+      </a>
+    </div>
+  </header>
+  <main class="page layout">
+    <aside>
+      <img class="parcel" src="./parcel.svg" width="308" height="142" alt="">
+      <details id="manual" open>
+        <summary><span data-copy="manual">Справочник</span><span class="arrow" aria-hidden="true"></span></summary>
+        <nav id="topics" aria-label="Разделы справочника"></nav>
+      </details>
+    </aside>
+    <section class="chat" aria-labelledby="heading">
+      <div class="toolbar">
+        <h1 id="heading" data-copy="chat">Чат поддержки</h1>
+        <button id="restart" class="link" type="button">
+          <svg width="18" height="18" aria-hidden="true" viewBox="0 0 20 20"><path d="M4 8a7 7 0 1 1 0 5M3 3v6h6"/></svg>
+          <span data-copy="reset">Начать заново</span>
+        </button>
+      </div>
+      <div id="timeline" tabindex="0" role="log" aria-live="polite" aria-label="Сообщения" aria-relevant="additions"></div>
+      <form id="composer">
+        <div id="quick"></div>
+        <div class="box">
+          <textarea id="question" name="question" aria-label="Вопрос" placeholder="Напишите вопрос о магазине" required maxlength="500" rows="1" disabled></textarea>
+          <button type="submit" id="send" disabled aria-label="Отправить">
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+          </button>
+        </div>
+        <div id="note" role="status">Загружаем справочник…</div>
+      </form>
+    </section>
+  </main>
+  <dialog id="article" aria-labelledby="title">
+    <button id="close" type="button" aria-label="Закрыть">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+    </button>
+    <div id="section"></div>
+    <h2 id="title"></h2>
+    <blockquote id="passage"></blockquote>
+    <p id="detail"></p>
+    <button type="button" id="example" class="primary" data-copy="example">Спросить об этом</button>
+  </dialog>
+  <dialog id="ticket" aria-labelledby="ticket-title">
+    <button id="leave" type="button" aria-label="Закрыть">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+    </button>
+    <h2 id="ticket-title" data-copy="handoff"></h2>
+    <p id="ticket-hint" data-copy="hint"></p>
+    <div id="ticket-info"></div>
+    <label for="summary" data-copy="summary"></label>
+    <textarea id="summary" rows="4" maxlength="240" aria-describedby="ticket-hint issue" autocomplete="off"></textarea>
+    <p id="issue" role="status"></p>
+    <button type="button" id="save-ticket" class="primary" data-copy="download"></button>
+  </dialog>
+  <noscript>Для поиска по справочнику включите JavaScript. Enable JavaScript to search the handbook.</noscript>
+</body>
+</html>

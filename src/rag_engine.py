@@ -30,6 +30,8 @@ def tokenize(text: str) -> tuple[str, ...]:
 
 def chunk_text(text: str, *, max_chars: int = 450, overlap: int = 60) -> list[str]:
     """Split a document into overlapping character-bounded chunks preserving sentence boundaries."""
+    if max_chars < 1 or not 0 <= overlap < max_chars:
+        raise ValueError("Expected max_chars > overlap >= 0")
     cleaned = re.sub(r"\s+", " ", text).strip()
     if not cleaned:
         return []
@@ -41,13 +43,15 @@ def chunk_text(text: str, *, max_chars: int = 450, overlap: int = 60) -> list[st
     while start < len(cleaned):
         end = min(len(cleaned), start + max_chars)
         if end < len(cleaned):
-            split_at = max(cleaned.rfind(". ", start, end), cleaned.rfind(" ", start, end))
-            if split_at > start + max_chars // 2:
+            sentence = cleaned.rfind(". ", start, end)
+            lower = start + max(max_chars // 2, overlap)
+            split_at = sentence if sentence >= lower else cleaned.rfind(" ", start, end)
+            if split_at >= lower:
                 end = split_at + 1
         chunks.append(cleaned[start:end].strip())
         if end >= len(cleaned):
             break
-        start = max(0, end - overlap)
+        start = max(start + 1, end - overlap)
     return chunks
 
 
@@ -82,6 +86,8 @@ class KnowledgeBaseRAG:
         return {t: (c / total) * self._idf(t) for t, c in counts.items()}
 
     def search(self, query: str, *, top_k: int = 3, min_score: float = 0.08) -> list[RetrievalHit]:
+        if top_k < 1:
+            raise ValueError("top_k must be positive")
         q_tokens = tokenize(query)
         if not q_tokens or not self._chunks:
             return []

@@ -3,13 +3,9 @@ from __future__ import annotations
 import hashlib
 import hmac
 import json
-import sys
-from pathlib import Path
 from urllib.parse import urlencode
 
 from fastapi.testclient import TestClient
-
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from src.app import app
 from src.security import verify_telegram_init_data
@@ -46,7 +42,9 @@ def test_telegram_init_data_hmac() -> None:
     assert verify_telegram_init_data(signed + "tamper", token) is None
 
 
-def test_order_and_signed_payment_webhook() -> None:
+def test_order_and_signed_payment_webhook(monkeypatch) -> None:
+    monkeypatch.delenv("TELEGRAM_BOT_TOKEN", raising=False)
+    monkeypatch.setenv("PAYMENT_WEBHOOK_SECRET", "demo_secret")
     order = client.post("/api/orders", json={"item_id": "bot-std", "contact": "@client_demo"}).json()
     order_id = order["order_id"]
     payload = json.dumps({"order_id": order_id, "status": "paid"}).encode("utf-8")
