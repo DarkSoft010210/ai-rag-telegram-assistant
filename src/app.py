@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import os
 from pathlib import Path
-from typing import Any, Literal
+from typing import Any
 from uuid import uuid4
 
 from fastapi import FastAPI, Header, HTTPException, Request
@@ -15,6 +15,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from src.rag_engine import KnowledgeBaseRAG
 from src.security import verify_telegram_init_data, verify_webhook_signature
 from src.support import DOCS, SupportDesk
+from src.support_api import SupportRequest
 
 app = FastAPI(title="Parcel support desk and RAG examples", version="2.0.0")
 desk = SupportDesk()
@@ -49,12 +50,6 @@ class AskRequest(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True)
     question: str = Field(min_length=2, max_length=1000)
     top_k: int = Field(default=2, ge=1, le=5)
-
-
-class SupportRequest(BaseModel):
-    model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
-    question: str = Field(min_length=2, max_length=500)
-    lang: Literal["ru", "en"] = "ru"
 
 
 class OrderRequest(BaseModel):

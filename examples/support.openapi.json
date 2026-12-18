@@ -1,0 +1,328 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Parcel · Store support",
+    "description": "Local example for a fictional shop. Use synthetic questions only. An operator result is a routing decision. No ticket is sent. The browser playground runs separately on GitHub Pages.",
+    "license": {
+      "name": "MIT",
+      "url": "https://github.com/DarkSoft010210/ai-rag-telegram-assistant/blob/main/LICENSE"
+    },
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8000",
+      "description": "Local development"
+    }
+  ],
+  "paths": {
+    "/api/support": {
+      "post": {
+        "summary": "Answer a shop question or flag it for review",
+        "description": "Send JSON, up to 8192 bytes. The question is trimmed before length validation.",
+        "operationId": "resolveShopQuestion",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SupportRequest"
+              },
+              "examples": {
+                "return": {
+                  "value": {
+                    "lang": "en",
+                    "question": "How do I return a product?"
+                  }
+                },
+                "damaged": {
+                  "value": {
+                    "lang": "ru",
+                    "question": "Мой заказ поврежден, что делать?"
+                  }
+                },
+                "unknown": {
+                  "value": {
+                    "question": "Куда сходить в выходные?"
+                  }
+                },
+                "twoTopics": {
+                  "value": {
+                    "lang": "en",
+                    "question": "Where is my receipt and how do I return my order?"
+                  }
+                },
+                "tooShort": {
+                  "value": {
+                    "question": "?"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/HandbookAnswer"
+                    },
+                    {
+                      "$ref": "#/components/schemas/OperatorReview"
+                    }
+                  ],
+                  "title": "Response Resolveshopquestion",
+                  "discriminator": {
+                    "propertyName": "route",
+                    "mapping": {
+                      "answer": "#/components/schemas/HandbookAnswer",
+                      "operator": "#/components/schemas/OperatorReview"
+                    }
+                  }
+                },
+                "examples": {
+                  "return": {
+                    "value": {
+                      "lang": "en",
+                      "revision": "2026.12",
+                      "route": "answer",
+                      "source": {
+                        "id": "returns",
+                        "section": "03.1",
+                        "title": "Return an item",
+                        "detail": "Keep the receipt until your return is complete. If an item arrived damaged, ask an operator for help."
+                      },
+                      "answer": "In “My orders”, select the item, choose “Start a return” and show the code at a pickup point.",
+                      "similarity": 0.5943
+                    }
+                  },
+                  "damaged": {
+                    "value": {
+                      "lang": "ru",
+                      "revision": "2026.12",
+                      "route": "operator",
+                      "reason": "individual"
+                    }
+                  },
+                  "unknown": {
+                    "value": {
+                      "lang": "ru",
+                      "revision": "2026.12",
+                      "route": "operator",
+                      "reason": "unknown"
+                    }
+                  },
+                  "twoTopics": {
+                    "value": {
+                      "lang": "en",
+                      "revision": "2026.12",
+                      "route": "operator",
+                      "reason": "multiple"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Unreadable request body",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Body too large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "example": {
+                  "detail": "Request body exceeds 8192 bytes."
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid question or JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "tooShort": {
+                    "value": {
+                      "detail": "Send a question of 2 to 500 characters and an optional lang of ru or en."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Citation": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "section": {
+            "type": "string",
+            "title": "Section"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "section",
+          "title",
+          "detail"
+        ],
+        "title": "Citation"
+      },
+      "HandbookAnswer": {
+        "properties": {
+          "route": {
+            "type": "string",
+            "const": "answer",
+            "title": "Route"
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "ru",
+              "en"
+            ],
+            "title": "Lang"
+          },
+          "revision": {
+            "type": "string",
+            "title": "Revision"
+          },
+          "answer": {
+            "type": "string",
+            "title": "Answer"
+          },
+          "source": {
+            "$ref": "#/components/schemas/Citation"
+          },
+          "similarity": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Similarity"
+          }
+        },
+        "type": "object",
+        "required": [
+          "route",
+          "lang",
+          "revision",
+          "answer",
+          "source",
+          "similarity"
+        ],
+        "title": "HandbookAnswer"
+      },
+      "OperatorReview": {
+        "properties": {
+          "route": {
+            "type": "string",
+            "const": "operator",
+            "title": "Route"
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "ru",
+              "en"
+            ],
+            "title": "Lang"
+          },
+          "revision": {
+            "type": "string",
+            "title": "Revision"
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "individual",
+              "unknown",
+              "multiple",
+              "ambiguous"
+            ],
+            "title": "Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "route",
+          "lang",
+          "revision",
+          "reason"
+        ],
+        "title": "OperatorReview"
+      },
+      "Problem": {
+        "properties": {
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "detail"
+        ],
+        "title": "Problem"
+      },
+      "SupportRequest": {
+        "properties": {
+          "question": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 2,
+            "title": "Question"
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "ru",
+              "en"
+            ],
+            "title": "Lang",
+            "default": "ru"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "question"
+        ],
+        "title": "SupportRequest"
+      }
+    }
+  }
+}

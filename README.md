@@ -52,12 +52,31 @@ Content-Type: application/json
 
 Для собственного тестового бота задайте переменную окружения `TELEGRAM_BOT_TOKEN` и запустите `python -m src.bot`. Только эта команда включает опрос Telegram. Бот отвечает в личных чатах, показывает номер раздела, не пересылает сообщения. Для проверки без Telegram служат тесты с имитацией транспорта.
 
+## Только API справочной
+
+Чтобы проверить интеграцию без Telegram, каталога, заказов и платежей, после установки зависимостей запустите отдельное приложение. Для примеров используйте вымышленные вопросы.
+
+```bash
+python -m uvicorn src.support_api:create_app --factory --host 127.0.0.1 --port 8000 --no-access-log
+```
+
+В другом окне PowerShell выполните
+
+```powershell
+Invoke-RestMethod -Uri http://127.0.0.1:8000/api/support -Method Post -ContentType 'application/json' -Body '{"question":"How do I return a product?","lang":"en"}'
+```
+
+В ответе на этот запрос будут `route=answer` и `source.section=03.1`. Для вопроса о повреждённой посылке вернутся `route=operator` и причина. Сообщение не отправляется. [Схема OpenAPI 3.1](examples/support.openapi.json) содержит пять пар запросов и ответов. У запущенного приложения она доступна по адресу [GET /openapi.json](http://127.0.0.1:8000/openapi.json).
+
+В этом режиме доступен один прикладной метод `POST /api/support`. Размер тела ограничен 8 192 байтами. Длина вопроса после удаления пробелов по краям — от 2 до 500 символов. При ошибке проверки API возвращает краткое описание без содержимого запроса. Для размещения в интернете отдельно настройте HTTPS, ограничение частоты запросов и правила хранения журналов. GitHub Pages обслуживает только браузерное демо.
+
 ## Проверки и пересборка
 
 ```bash
 python -m pip install -r requirements-dev.txt
 python -m pytest -q
 python -m scripts.evaluate
+python -m scripts.export_support_api --check
 node --test tests/desk.test.mjs tests/ticket.test.mjs
 ```
 
@@ -67,6 +86,7 @@ node --test tests/desk.test.mjs tests/ticket.test.mjs
 python -m pip install -r requirements-index.txt
 python -m scripts.index_handbook
 python -m scripts.index_handbook --check
+python -m scripts.export_support_api
 ```
 
 ## Отдельные учебные примеры
@@ -76,6 +96,8 @@ python -m scripts.index_handbook --check
 `/tma` и `/api/orders` показывают создание тестового заказа в памяти процесса. Суммы и сроки в этом наборе — тестовые значения. Если серверу задан `TELEGRAM_BOT_TOKEN`, для заказа нужны подписанные данные Telegram. Обработчик `/webhooks/payment` отключён до задания `PAYMENT_WEBHOOK_SECRET` и принимает только демонстрационный формат HMAC. Для реальных платежей нужны реализация конкретного провайдера и постоянное хранилище. Эти примеры предназначены для локальной проверки.
 
 ## English
+
+To test a server integration, install `requirements.txt` and run `python -m uvicorn src.support_api:create_app --factory --host 127.0.0.1 --port 8000 --no-access-log`. This app exposes only `POST /api/support` and `GET /openapi.json`. [The OpenAPI 3.1 file](examples/support.openapi.json) includes five example exchanges. Send synthetic text only. A review response does not deliver a ticket. The public browser demo needs no API server.
 
 [Try the English support desk](https://darksoft010210.github.io/ai-rag-telegram-assistant/?lang=en&topic=cost) or [view a screenshot](docs/support-en.png). Ask about a return, read the cited policy, then try a damaged parcel. The browser creates an unsent draft when a person should review the question. The sample shop is fictional. The browser, FastAPI endpoint and optional aiogram bot use the same bilingual handbook. Retrieval is local and extractive. No LLM, payment service or CRM is connected.
 
